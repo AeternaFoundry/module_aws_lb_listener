@@ -2,33 +2,33 @@ resource "aws_lb_listener" "lb_listeners" {
   for_each = var.lb_listeners
 
   load_balancer_arn                                                     = each.value.load_balancer_arn
-  tags                                                                  = each.value.tags
-  ssl_policy                                                            = each.value.ssl_policy
-  routing_http_response_x_frame_options_header_value                    = each.value.routing_http_response_x_frame_options_header_value
-  routing_http_response_x_content_type_options_header_value             = each.value.routing_http_response_x_content_type_options_header_value
-  routing_http_response_strict_transport_security_header_value          = each.value.routing_http_response_strict_transport_security_header_value
-  routing_http_response_server_enabled                                  = each.value.routing_http_response_server_enabled
-  routing_http_response_content_security_policy_header_value            = each.value.routing_http_response_content_security_policy_header_value
-  routing_http_response_access_control_max_age_header_value             = each.value.routing_http_response_access_control_max_age_header_value
-  routing_http_response_access_control_expose_headers_header_value      = each.value.routing_http_response_access_control_expose_headers_header_value
-  routing_http_response_access_control_allow_origin_header_value        = each.value.routing_http_response_access_control_allow_origin_header_value
-  routing_http_response_access_control_allow_methods_header_value       = each.value.routing_http_response_access_control_allow_methods_header_value
-  routing_http_response_access_control_allow_headers_header_value       = each.value.routing_http_response_access_control_allow_headers_header_value
-  tags_all                                                              = each.value.tags_all
-  routing_http_response_access_control_allow_credentials_header_value   = each.value.routing_http_response_access_control_allow_credentials_header_value
-  routing_http_request_x_amzn_tls_cipher_suite_header_name              = each.value.routing_http_request_x_amzn_tls_cipher_suite_header_name
-  routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = each.value.routing_http_request_x_amzn_mtls_clientcert_validity_header_name
-  routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = each.value.routing_http_request_x_amzn_mtls_clientcert_subject_header_name
-  routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = each.value.routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name
-  routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = each.value.routing_http_request_x_amzn_mtls_clientcert_leaf_header_name
-  routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = each.value.routing_http_request_x_amzn_mtls_clientcert_issuer_header_name
-  routing_http_request_x_amzn_mtls_clientcert_header_name               = each.value.routing_http_request_x_amzn_mtls_clientcert_header_name
-  region                                                                = each.value.region
-  protocol                                                              = each.value.protocol
-  port                                                                  = each.value.port
-  certificate_arn                                                       = each.value.certificate_arn
   alpn_policy                                                           = each.value.alpn_policy
+  certificate_arn                                                       = each.value.certificate_arn
+  port                                                                  = each.value.port
+  protocol                                                              = each.value.protocol
+  region                                                                = each.value.region
+  routing_http_request_x_amzn_mtls_clientcert_header_name               = each.value.routing_http_request_x_amzn_mtls_clientcert_header_name
+  routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = each.value.routing_http_request_x_amzn_mtls_clientcert_issuer_header_name
+  routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = each.value.routing_http_request_x_amzn_mtls_clientcert_leaf_header_name
+  routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = each.value.routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name
+  routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = each.value.routing_http_request_x_amzn_mtls_clientcert_subject_header_name
+  routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = each.value.routing_http_request_x_amzn_mtls_clientcert_validity_header_name
+  routing_http_request_x_amzn_tls_cipher_suite_header_name              = each.value.routing_http_request_x_amzn_tls_cipher_suite_header_name
   routing_http_request_x_amzn_tls_version_header_name                   = each.value.routing_http_request_x_amzn_tls_version_header_name
+  routing_http_response_access_control_allow_credentials_header_value   = each.value.routing_http_response_access_control_allow_credentials_header_value
+  routing_http_response_access_control_allow_headers_header_value       = each.value.routing_http_response_access_control_allow_headers_header_value
+  routing_http_response_access_control_allow_methods_header_value       = each.value.routing_http_response_access_control_allow_methods_header_value
+  routing_http_response_access_control_allow_origin_header_value        = each.value.routing_http_response_access_control_allow_origin_header_value
+  routing_http_response_access_control_expose_headers_header_value      = each.value.routing_http_response_access_control_expose_headers_header_value
+  routing_http_response_access_control_max_age_header_value             = each.value.routing_http_response_access_control_max_age_header_value
+  routing_http_response_content_security_policy_header_value            = each.value.routing_http_response_content_security_policy_header_value
+  routing_http_response_server_enabled                                  = each.value.routing_http_response_server_enabled
+  routing_http_response_strict_transport_security_header_value          = each.value.routing_http_response_strict_transport_security_header_value
+  routing_http_response_x_content_type_options_header_value             = each.value.routing_http_response_x_content_type_options_header_value
+  routing_http_response_x_frame_options_header_value                    = each.value.routing_http_response_x_frame_options_header_value
+  ssl_policy                                                            = each.value.ssl_policy
+  tags                                                                  = each.value.tags
+  tags_all                                                              = each.value.tags_all
   tcp_idle_timeout_seconds                                              = each.value.tcp_idle_timeout_seconds
 
   dynamic "default_action" {
@@ -129,6 +129,14 @@ resource "aws_lb_listener" "lb_listeners" {
       ignore_client_certificate_expiry = mutual_authentication.value.ignore_client_certificate_expiry
       mode                             = mutual_authentication.value.mode
       trust_store_arn                  = mutual_authentication.value.trust_store_arn
+    }
+  }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      update = timeouts.value.update
     }
   }
 }

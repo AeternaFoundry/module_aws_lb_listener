@@ -87,37 +87,40 @@ Optional:
         - ignore_client_certificate_expiry (optional)
         - mode (required)
         - trust_store_arn (optional)
+    - timeouts (block):
+        - create (optional)
+        - update (optional)
 EOT
 
   type = map(object({
     load_balancer_arn                                                     = string
-    tags                                                                  = optional(map(string))
-    ssl_policy                                                            = optional(string)
-    routing_http_response_x_frame_options_header_value                    = optional(string)
-    routing_http_response_x_content_type_options_header_value             = optional(string)
-    routing_http_response_strict_transport_security_header_value          = optional(string)
-    routing_http_response_server_enabled                                  = optional(bool)
-    routing_http_response_content_security_policy_header_value            = optional(string)
-    routing_http_response_access_control_max_age_header_value             = optional(string)
-    routing_http_response_access_control_expose_headers_header_value      = optional(string)
-    routing_http_response_access_control_allow_origin_header_value        = optional(string)
-    routing_http_response_access_control_allow_methods_header_value       = optional(string)
-    routing_http_response_access_control_allow_headers_header_value       = optional(string)
-    tags_all                                                              = optional(map(string))
-    routing_http_response_access_control_allow_credentials_header_value   = optional(string)
-    routing_http_request_x_amzn_tls_cipher_suite_header_name              = optional(string)
-    routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = optional(string)
-    routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = optional(string)
-    routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = optional(string)
-    routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = optional(string)
-    routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = optional(string)
-    routing_http_request_x_amzn_mtls_clientcert_header_name               = optional(string)
-    region                                                                = optional(string)
-    protocol                                                              = optional(string)
-    port                                                                  = optional(number)
-    certificate_arn                                                       = optional(string)
     alpn_policy                                                           = optional(string)
+    certificate_arn                                                       = optional(string)
+    port                                                                  = optional(number)
+    protocol                                                              = optional(string)
+    region                                                                = optional(string)
+    routing_http_request_x_amzn_mtls_clientcert_header_name               = optional(string)
+    routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = optional(string)
+    routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = optional(string)
+    routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = optional(string)
+    routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = optional(string)
+    routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = optional(string)
+    routing_http_request_x_amzn_tls_cipher_suite_header_name              = optional(string)
     routing_http_request_x_amzn_tls_version_header_name                   = optional(string)
+    routing_http_response_access_control_allow_credentials_header_value   = optional(string)
+    routing_http_response_access_control_allow_headers_header_value       = optional(string)
+    routing_http_response_access_control_allow_methods_header_value       = optional(string)
+    routing_http_response_access_control_allow_origin_header_value        = optional(string)
+    routing_http_response_access_control_expose_headers_header_value      = optional(string)
+    routing_http_response_access_control_max_age_header_value             = optional(string)
+    routing_http_response_content_security_policy_header_value            = optional(string)
+    routing_http_response_server_enabled                                  = optional(bool)
+    routing_http_response_strict_transport_security_header_value          = optional(string)
+    routing_http_response_x_content_type_options_header_value             = optional(string)
+    routing_http_response_x_frame_options_header_value                    = optional(string)
+    ssl_policy                                                            = optional(string)
+    tags                                                                  = optional(map(string))
+    tags_all                                                              = optional(map(string))
     tcp_idle_timeout_seconds                                              = optional(number)
     default_action = list(object({
       authenticate_cognito = optional(object({
@@ -185,6 +188,10 @@ EOT
       mode                             = string
       trust_store_arn                  = optional(string)
     }))
+    timeouts = optional(object({
+      create = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
@@ -213,11 +220,19 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.lb_listeners : (
+        v.alpn_policy == null || (contains([for v in ["HTTP1Only", "HTTP2Only", "HTTP2Optional", "HTTP2Preferred", "None"] : lower(v)], lower(v.alpn_policy)))
+      )
+    ])
+    error_message = "must be one of: \"HTTP1Only\", \"HTTP2Only\", \"HTTP2Optional\", \"HTTP2Preferred\", \"None\""
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.lb_listeners : (
         v.tcp_idle_timeout_seconds == null || (v.tcp_idle_timeout_seconds >= 60 && v.tcp_idle_timeout_seconds <= 6000)
       )
     ])
     error_message = "must be between 60 and 6000"
   }
-  # Note: 29 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 28 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
